@@ -1,0 +1,20 @@
+# Ultra-slim Dockerfile - uses PRE-BUILT Next.js standalone output
+# No npm install, no next build on server - just copy & run
+FROM node:20-slim
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
+# Pre-built standalone (run `npm run build` in client/ first)
+# Monorepo layout: server.js is at .next/standalone/client/server.js
+COPY .next/standalone ./
+COPY .next/static ./client/.next/static
+COPY public ./client/public
+
+WORKDIR /app/client
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]

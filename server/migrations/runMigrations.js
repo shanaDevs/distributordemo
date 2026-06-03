@@ -1,0 +1,107 @@
+const { sequelize } = require('../config/database');
+const Sequelize = require('sequelize'); 
+const createUserRolesTable = require('./038_create_user_roles');
+const { up: up039 } = require('./039_add_user_erp_fields_and_soft_delete');
+const { up: up040 } = require('./040_create_sequences');
+const { up: up041 } = require('./041_create_roles');
+const { up: up042 } = require('./042_create_permissions');
+const { up: up043 } = require('./043_create_role_permissions');
+const { up: up044 } = require('./044_add_role_id_to_user_roles');
+const { up: up045 } = require('./045_create_categories');
+const { up: up046 } = require('./046_create_products');
+const { up: up047 } = require('./047_create_warehouses');
+const { up: up048 } = require('./048_create_suppliers');
+const { up: up049 } = require('./049_create_purchase_orders');
+const { up: up050 } = require('./050_create_grn');
+const { up: up051 } = require('./051_create_stock_transactions');
+const { up: up052 } = require('./052_create_warehouse_stock');
+const { up: up053 } = require('./053_add_parent_id_to_categories');
+const { up: up054 } = require('./054_add_code_to_categories');
+const { up: up055 } = require('./055_add_grn_line_prices');
+const { up: up056 } = require('./056_create_routes_and_customers');
+const { up: up057 } = require('./057_create_stock_ledger');
+const { up: up058 } = require('./058_create_sales_orders');
+const { up: up059 } = require('./059_backfill_stock_ledger_from_warehouse_stock');
+const { up: up060 } = require('./060_add_supplier_category_tax_terms');
+const { up: up061 } = require('./061_add_po_is_grn_created');
+const { up: up062 } = require('./062_add_designation_to_users');
+const { up: up063 } = require('./063_add_payment_fields_to_sales_orders');
+const { up: up064 } = require('./064_add_loading_code_to_sales_orders');
+const { up: up065 } = require('./065_create_refs');
+const { up: up066 } = require('./066_add_ref_id_to_customers');
+const { up: up067 } = require('./067_add_ref_id_to_users');
+const { up: up068 } = require('./068_add_warehouse_id_to_refs');
+const { up: up069 } = require('./069_add_partial_payment_fields_to_sales_orders');
+const { up: up070 } = require('./070_create_expense_categories');
+const { up: up071 } = require('./071_create_expenses');
+const { up: up072 } = require('./072_add_bank_to_sales_orders');
+
+const runMigrations = async () => {
+    try {
+        console.log('Running migrations...\n');
+        await sequelize.authenticate();
+        console.log('Database connection established\n');
+
+        const qi = sequelize.getQueryInterface();
+
+        await createUserRolesTable();
+        await up039();
+        await up040();
+        await up041();
+        await up042();
+        await up043();
+        await up044();
+        await up045();
+        await up046();
+        await up047();
+        await up048();
+        await up049();
+        await up050();
+        await up051();
+        await up052();
+        await up053();
+        await up054();
+        await up055();
+        await up056();
+        await up057();
+        await up058();
+        await up059();
+        await up060();
+        await up061();
+        await up062();
+        await up063();
+        await up064();
+        await up065();
+        await up066(qi, Sequelize);
+        await up067(qi, Sequelize);
+        await up068(qi, Sequelize);
+        await up069(sequelize, Sequelize);
+        await up070(sequelize, Sequelize);
+        await up071(sequelize, Sequelize);
+        await up072(sequelize, Sequelize);
+        const { up: up073 } = require('./073_create_ref_payroll_system');
+        await up073();
+        const { up: up074 } = require('./074_make_customer_fields_nullable');
+        await up074();
+        const { up: up075 } = require('./075_create_cement_daily_summary');
+        await up075();
+        const { up: up076 } = require('./076_po_lanwa_form_fields');
+        await up076(qi);
+        const { up: up077 } = require('./077_supplier_outstanding_expense_source');
+        await up077(qi);
+        const { up: up078 } = require('./078_widen_supplier_phone');
+        await up078(qi);
+        const { up: up079 } = require('./079_po_vehicle_plate_number');
+        await up079(qi);
+        const { up: up080 } = require('./080_add_do_number_to_sales_orders');
+        await up080(qi);
+
+        console.log('\nAll migrations completed successfully');
+        process.exit(0);
+    } catch (error) {
+        console.error('Migration error:', error);
+        process.exit(1);
+    }
+};
+
+runMigrations();
