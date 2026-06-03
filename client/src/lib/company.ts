@@ -6,7 +6,7 @@ export const COMPANY = {
   phones: '077 787 6545 / 077 787 6535 / 0112 618 870',
   shortLabel: 'SMART',
   /** Copyright / footer legal name */
-  legalName: 'New Swarna Distributors',
+  legalName: 'SMART DISTRIBUTORS',
   lanwaSalesAddress: 'Sales & Marketing, No. 25, Vidyala Mawatha, Piliyandala',
   lanwaSalesPhones: 'Tel: 077 787 6545 / 077 787 6535 / 0112 618 870',
   lanwaFactoryAddress: 'Factory, Mirijjawila, Hambantota',

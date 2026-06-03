@@ -891,7 +891,7 @@ const sendRefWelcomeEmail = async (user, password, otp, portalUrl = 'https://pil
                             <p>For security, please change your password after logging in for the first time.</p>
                         </div>
                         <div class="footer">
-                            <p>&copy; 2026 SWARNA CEMENT DISTRIBUTORS. All rights reserved.</p>
+                            <p>&copy; 2026 SMART DISTRIBUTORS. All rights reserved.</p>
                         </div>
                     </div>
                 </body>
